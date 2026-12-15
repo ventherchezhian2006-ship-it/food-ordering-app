@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">FRESH • TASTY • SIMPLE</p><h1>Good food, just a few clicks away.</h1><p>Choose your favourites and place a demo order.</p><a class="button" href="#menu">Explore menu</a></div>
+  <div class="hero-art">🥗 🍕 🍔</div>
+</section>
+<div class="section-heading" id="menu"><div><p class="eyebrow">OUR MENU</p><h2>Popular dishes</h2></div><span>{{ menu|length }} items</span></div>
+<div class="menu-grid">
+{% for item in menu %}
+  <article class="food-card">
+    <div class="food-emoji">{{ item.emoji }}</div>
+    <div class="food-info"><span class="category">{{ item.category }}</span><h3>{{ item.name }}</h3><p>{{ item.description }}</p>
+      <div class="card-bottom"><strong>₹{{ item.price }}</strong><form method="post" action="{{ url_for('add_to_cart', item_id=item.id) }}"><button class="button small">Add to cart</button></form></div>
+    </div>
+  </article>
+{% endfor %}
+</div>
+{% endblock %}

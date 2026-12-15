@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Checkout · QuickBite{% endblock %}
+{% block content %}
+<p class="eyebrow">ALMOST THERE</p><h1>Delivery details</h1>
+<div class="checkout-layout">
+<form class="panel form-panel" method="post">
+  <label>Full name<input name="name" required placeholder="Enter your name"></label>
+  <label>Phone number<input name="phone" required type="tel" placeholder="Enter your phone number"></label>
+  <label>Delivery address<textarea name="address" required rows="4" placeholder="House number, street, city"></textarea></label>
+  <button class="button" type="submit">Place order · ₹{{ total }}</button>
+</form>
+<div class="panel summary"><h2>Order summary</h2>{% for item in items %}<p>{{ item.name }} × {{ item.quantity }} <strong>₹{{ item.subtotal }}</strong></p>{% endfor %}<hr><h2>Total <strong>₹{{ total }}</strong></h2><small>Demo only: no payment is collected.</small></div>
+</div>
+{% endblock %}

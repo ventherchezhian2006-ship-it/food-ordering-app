@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Order received · QuickBite{% endblock %}
+{% block content %}
+<div class="success panel"><div class="success-icon">✓</div><p class="eyebrow">ORDER PLACED</p><h1>Thank you, {{ order.customer }}!</h1><p>Your order has been saved successfully.</p><h2>Order #{{ order.id }}</h2><p>{{ order.created_at }} · Status: {{ order.status }}</p><div class="summary-list">{% for item in order["items"] %}<p>{{ item.name }} × {{ item.quantity }} <strong>₹{{ item.subtotal }}</strong></p>{% endfor %}</div><h2>Total: ₹{{ order.total }}</h2><a class="button" href="{{ url_for('index') }}">Back to menu</a></div>
+{% endblock %}

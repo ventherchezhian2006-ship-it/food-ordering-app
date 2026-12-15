@@ -1,0 +1,1 @@
+The app creates data/orders.json automatically when the first order is placed.
